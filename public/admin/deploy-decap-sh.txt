@@ -1,0 +1,248 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# --- CONFIGURATION (EDIT BEFORE RUNNING) ---
+DOMAIN="cms.precisionit.co.in"
+CERTBOT_EMAIL="admin@example.com"
+GITHUB_CLIENT_ID="your_github_client_id"
+GITHUB_CLIENT_SECRET="your_github_client_secret"
+GITHUB_REPO="your-username/your-repo"
+GITHUB_BRANCH="main"
+
+OAUTH_DIR="/opt/decap-oauth"
+SITE_ADMIN_DIR="/var/www/decap-site/admin"
+OAUTH_PORT="3001"
+# ------------------------------------------
+
+if [[ "$EUID" -ne 0 ]]; then
+  echo "Please run as root or with sudo."
+  exit 1
+fi
+
+echo "==> Updating apt packages and installing dependencies..."
+apt-get update -y
+apt-get install -y curl git nginx certbot python3-certbot-nginx
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "==> Installing Node.js LTS..."
+  curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
+  apt-get install -y nodejs
+fi
+
+echo "==> Installing PM2 globally..."
+npm install -g pm2
+
+echo "==> Creating OAuth backend service in ${OAUTH_DIR}..."
+mkdir -p "$OAUTH_DIR"
+cat <<'EOF' > "${OAUTH_DIR}/package.json"
+{
+  "name": "decap-github-oauth",
+  "version": "1.0.0",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
+EOF
+
+cat <<'EOF' > "${OAUTH_DIR}/server.js"
+require("dotenv").config();
+const express = require("express");
+const crypto = require("crypto");
+
+const app = express();
+const PORT = process.env.PORT || 3001;
+const CLIENT_ID = process.env.GITHUB_CLIENT_ID;
+const CLIENT_SECRET = process.env.GITHUB_CLIENT_SECRET;
+const ORIGIN = process.env.ALLOWED_ORIGIN;
+
+if (!CLIENT_ID || !CLIENT_SECRET || !ORIGIN) {
+  console.error("Missing required environment variables: GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, ALLOWED_ORIGIN");
+  process.exit(1);
+}
+
+// Simple in-memory state store (use Redis if running multiple instances)
+const pendingStates = new Map();
+
+function renderCallbackHtml(provider, payload) {
+  const safeJson = JSON.stringify(payload).replace(/</g, "\\u003c");
+  return `<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Authenticating...</title></head>
+<body>
+<script>
+(function() {
+  function receiveMessage(e) {
+    if (!e.origin || !e.origin.startsWith("${ORIGIN}")) return;
+    window.opener.postMessage(
+      "authorization:${provider}:success:${safeJson}",
+      e.origin
+    );
+    window.close();
+  }
+  window.addEventListener("message", receiveMessage, false);
+  window.opener.postMessage("authorizing:${provider}", "*");
+})();
+</script>
+</body>
+</html>`;
+}
+
+app.get("/auth", (req, res) => {
+  const provider = req.query.provider || "github";
+  if (provider !== "github") {
+    return res.status(400).send("Unsupported provider");
+  }
+  const state = crypto.randomBytes(16).toString("hex");
+  pendingStates.set(state, Date.now() + 10 * 60 * 1000);
+
+  const scope = encodeURIComponent("repo,user:email");
+  const redirectUri = encodeURIComponent(`https://${req.get("host")}/callback`);
+  const authUrl = `https://github.com/login/oauth/authorize?client_id=${CLIENT_ID}&scope=${scope}&state=${state}&redirect_uri=${redirectUri}`;
+  res.redirect(authUrl);
+});
+
+app.get("/callback", async (req, res) => {
+  const { code, state } = req.query;
+  if (!code || !state) {
+    return res.status(400).send("Missing code or state");
+  }
+
+  const expiresAt = pendingStates.get(state);
+  pendingStates.delete(state);
+  if (!expiresAt || expiresAt < Date.now()) {
+    return res.status(400).send("Invalid or expired OAuth state");
+  }
+
+  try {
+    const tokenResp = await fetch("https://github.com/login/oauth/access_token", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        client_id: CLIENT_ID,
+        client_secret: CLIENT_SECRET,
+        code
+      })
+    });
+
+    const data = await tokenResp.json();
+    if (!data.access_token) {
+      return res.status(500).send("Failed to retrieve access token from GitHub");
+    }
+
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    res.send(
+      renderCallbackHtml("github", {
+        token: data.access_token,
+        provider: "github"
+      })
+    );
+  } catch (err) {
+    console.error("OAuth callback error:", err);
+    res.status(500).send("Authentication error");
+  }
+});
+
+app.get("/health", (_req, res) => res.status(200).json({ ok: true }));
+
+app.listen(PORT, "127.0.0.1", () => {
+  console.log(`Decap OAuth server listening on 127.0.0.1:${PORT}`);
+});
+EOF
+
+cat <<EOF > "${OAUTH_DIR}/.env"
+PORT=${OAUTH_PORT}
+GITHUB_CLIENT_ID=${GITHUB_CLIENT_ID}
+GITHUB_CLIENT_SECRET=${GITHUB_CLIENT_SECRET}
+ALLOWED_ORIGIN=https://${DOMAIN}
+EOF
+chmod 600 "${OAUTH_DIR}/.env"
+
+echo "==> Installing Node dependencies and starting PM2..."
+cd "$OAUTH_DIR"
+npm install --omit=dev
+pm2 delete decap-oauth >/dev/null 2>&1 || true
+pm2 start server.js --name decap-oauth
+pm2 save
+pm2 startup systemd -u root --hp /root | tail -n 1 | bash || true
+
+echo "==> Creating sample Decap CMS /admin files in ${SITE_ADMIN_DIR}..."
+mkdir -p "$SITE_ADMIN_DIR"
+cat <<'EOF' > "${SITE_ADMIN_DIR}/index.html"
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content Manager</title>
+</head>
+<body>
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+</body>
+</html>
+EOF
+
+cat <<EOF > "${SITE_ADMIN_DIR}/config.yml"
+backend:
+  name: github
+  repo: ${GITHUB_REPO}
+  branch: ${GITHUB_BRANCH}
+  base_url: https://${DOMAIN}
+  auth_endpoint: auth
+
+media_folder: "static/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "posts"
+    label: "Posts"
+    folder: "content/posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Publish Date", name: "date", widget: "datetime" }
+      - { label: "Body", name: "body", widget: "markdown" }
+EOF
+
+echo "==> Configuring Nginx reverse proxy..."
+cat <<EOF > /etc/nginx/sites-available/decap-cms
+server {
+    listen 80;
+    server_name ${DOMAIN};
+
+    root /var/www/decap-site;
+    index index.html;
+
+    location /admin/ {
+        try_files \$uri \$uri/ /admin/index.html;
+    }
+
+    location ~ ^/(auth|callback|health)$ {
+        proxy_pass http://127.0.0.1:${OAUTH_PORT};
+        proxy_http_version 1.1;
+        proxy_set_header Host \$host;
+        proxy_set_header X-Real-IP \$remote_addr;
+        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto \$scheme;
+    }
+}
+EOF
+
+ln -sf /etc/nginx/sites-available/decap-cms /etc/nginx/sites-enabled/decap-cms
+rm -f /etc/nginx/sites-enabled/default
+nginx -t
+systemctl reload nginx
+
+echo "==> Provisioning Let's Encrypt SSL certificate..."
+certbot --nginx -d "${DOMAIN}" --non-interactive --agree-tos -m "${CERTBOT_EMAIL}" --redirect
+
+echo "==> Deployment complete! Visit https://${DOMAIN}/admin/"
