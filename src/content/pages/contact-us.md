@@ -3,152 +3,106 @@ title: Home
 description: Home
 ---
 
-Tools
-/
-Free Website to Markdown Converter
-Free Website to Markdown Converter
-Paste any URL and get clean, well-structured markdown in seconds. Free, no signup, no limits.
-
-Website URL
-www.precisionit.co.in
-140 lines
-Results ready.
 ![PRECISION 4.0](https://www.precisionit.co.in/assets/storage/2023/06/home-banner-min.jpg)
 
 # PRECISION 4.0
 
 ## **LEVERAGE TECHNOLOGY** TO ENABLE OUTCOMES THAT MATTER
 
-Biometrics \| Cloud \| Managed Services \| IoT \| Systems Integration
+Biometrics | Cloud | Managed Services | IoT | Systems Integration
 
 ### **WHO** WE ARE
 
 Established in 1996, Precision provides Biometric, IoT, Cloud & Systems Integration solutions and IT Infrastructure Management Services. Precision adopts a consulting approach to address the needs of clients and has a very strong R&D and IP creation focus. With a PAN India presence and a 2200+ strong team of experienced, skilled and certified pre-sales, sales & technical personnel, Precision strives to deliver value to its clients, leading to the creation of a large and loyal base of delighted customers
 
-## -67+
+## \-67+
 
 Years
 
-## -2242+
+## \-2242+
 
 Clients
 
-## -6727+
+## \-6727+
 
 Projects
 
 ### Precision Techserve – Leverage Technology to Enable Outcomes That Matter
 
-### Introducing PIKA \| Precision's Indigenous AI Platform \| Launching This Diwali
+### Introducing PIKA | Precision's Indigenous AI Platform | Launching This Diwali
 
 ### **WHAT** WE DO
 
 ![<b>WHAT</b> WE DO](https://www.precisionit.co.in/assets/wp-content/uploads/2023/06/white-bg-layer.png)
 
-[![Biometric<br> Solutions](https://www.precisionit.co.in/assets/storage/2023/06/biometric-solution.png)\
+[![Biometric\<br> Solutions](https://www.precisionit.co.in/assets/storage/2023/06/biometric-solution.png)\
 \
-![Biometric<br> Solutions](https://www.precisionit.co.in/assets/storage/2023/06/internet-icon.png)\
+![Biometric\<br> Solutions](https://www.precisionit.co.in/assets/storage/2023/06/internet-icon.png)\
 \
 **Biometric   Solutions**](https://www.innait.com/)
 
-[![Cloud <br>Solutions](https://www.precisionit.co.in/assets/storage/2023/06/cloud-solutions.png)\
+[![Cloud \<br>Solutions](https://www.precisionit.co.in/assets/storage/2023/06/cloud-solutions.png)\
 \
-![Cloud <br>Solutions](https://www.precisionit.co.in/assets/storage/2023/06/cloud-icon.png)\
+![Cloud \<br>Solutions](https://www.precisionit.co.in/assets/storage/2023/06/cloud-icon.png)\
 \
 **Cloud   Solutions**](https://www.precisionit.co.in/offering/cloud-solutions/)
 
-[![Infrastructure <br>Management <br>Services](https://www.precisionit.co.in/assets/storage/2023/06/infrastructure.png)\
+[![Infrastructure \<br>Management \<br>Services](https://www.precisionit.co.in/assets/storage/2023/06/infrastructure.png)\
 \
-![Infrastructure <br>Management <br>Services](https://www.precisionit.co.in/assets/storage/2023/07/Infrastructure-Management-Services.png)\
+![Infrastructure \<br>Management \<br>Services](https://www.precisionit.co.in/assets/storage/2023/07/Infrastructure-Management-Services.png)\
 \
 **Infrastructure   Management   Services**](https://www.precisionit.co.in/offering/infrastructure-management-services/)
 
-[![Internet Of <br>Things](https://www.precisionit.co.in/assets/storage/2023/06/internet-of-things.png)\
+[![Internet Of \<br>Things](https://www.precisionit.co.in/assets/storage/2023/06/internet-of-things.png)\
 \
-![Internet Of <br>Things](https://www.precisionit.co.in/assets/storage/2023/06/bio-icon.png)\
+![Internet Of \<br>Things](https://www.precisionit.co.in/assets/storage/2023/06/bio-icon.png)\
 \
 **Internet Of   Things**](https://www.precisionit.co.in/offering/internet-of-things/pivot-framework-solutions/)
 
-[![Systems <br>Integration](https://www.precisionit.co.in/assets/storage/2023/06/system-integration.png)\
+[![Systems \<br>Integration](https://www.precisionit.co.in/assets/storage/2023/06/system-integration.png)\
 \
-![Systems <br>Integration](https://www.precisionit.co.in/assets/storage/2023/06/system-icon-1.png)\
+![Systems \<br>Integration](https://www.precisionit.co.in/assets/storage/2023/06/system-icon-1.png)\
 \
 **Systems   Integration**](https://www.precisionit.co.in/offering/system-integration/)
 
 ## Clients
 
-- ![Vodafone-Idea](https://www.precisionit.co.in/assets/storage/2023/06/Logo_26.png)
-
-- ![Airtel](https://www.precisionit.co.in/assets/storage/2023/06/Logo_27.png)
-
-- ![Tvs](https://www.precisionit.co.in/assets/storage/2023/06/tvsf1-removebg-preview-1.png)
-
-- ![Cognizant](https://www.precisionit.co.in/assets/storage/2023/06/Logo_33.png)
-
-- ![Hewlett](https://www.precisionit.co.in/assets/storage/2023/06/Logo_6.png)
-
-- ![Jio](https://www.precisionit.co.in/assets/storage/2023/06/Logo_11.png)
-
-- ![IBM](https://www.precisionit.co.in/assets/storage/2023/06/Logo_8.png)
-
-- ![Hyundai](https://www.precisionit.co.in/assets/storage/2023/06/Logo_7.png)
-
-- ![ITC](https://www.precisionit.co.in/assets/storage/2023/06/Logo_10.png)
-
-- ![Ramco](https://www.precisionit.co.in/assets/storage/2023/06/Logo_16.png)
-
-- ![Techmahendra](https://www.precisionit.co.in/assets/storage/2023/06/Logo_22.png)
-
-- ![Tvs-Sundaram](https://www.precisionit.co.in/assets/storage/2023/06/TVS_i-removebg-preview-1.png)
-
-- ![Verifone](https://www.precisionit.co.in/assets/storage/2023/06/Logo_25.png)
-
-- ![Canara-Bank](https://www.precisionit.co.in/assets/storage/2023/06/Logo_21.png)
-
-- ![Bajaj](https://www.precisionit.co.in/assets/storage/2023/06/Logo_28.png)
-
-- ![Bajaj-Alliance](https://www.precisionit.co.in/assets/storage/2023/06/Logo_29.png)
-
-- ![Sutherland](https://www.precisionit.co.in/assets/storage/2023/06/Logo_20.png)
-
-- ![SIB](https://www.precisionit.co.in/assets/storage/2023/06/Logo_30.png)
-
-- ![Barath](https://www.precisionit.co.in/assets/storage/2023/06/Logo_31.png)
-
-- ![GRT](https://www.precisionit.co.in/assets/storage/2023/06/Logo_32.png)
-
-- ![Concentrix](https://www.precisionit.co.in/assets/storage/2023/06/Logo_34.png)
-
-- ![CRI](https://www.precisionit.co.in/assets/storage/2023/06/Logo_35.png)
-
-- ![Union-Bank](https://www.precisionit.co.in/assets/storage/2023/06/Logo_1.png)
-
-- ![Dun](https://www.precisionit.co.in/assets/storage/2023/06/Logo_2.png)
-
-- ![DXC](https://www.precisionit.co.in/assets/storage/2023/06/Logo_3.png)
-
-- ![Spic](https://www.precisionit.co.in/assets/storage/2023/06/Logo_19.png)
-
-- ![Elgi](https://www.precisionit.co.in/assets/storage/2023/06/Logo_4.png)
-
-- ![Essel](https://www.precisionit.co.in/assets/storage/2023/06/Logo_5.png)
-
-- ![Indiabulls](https://www.precisionit.co.in/assets/storage/2023/06/Logo_9.png)
-
-- ![Mahindra](https://www.precisionit.co.in/assets/storage/2023/06/Logo_12.png)
-
-- ![Niit](https://www.precisionit.co.in/assets/storage/2023/06/Logo_13.png)
-
-- ![Pricol](https://www.precisionit.co.in/assets/storage/2023/06/Logo_14.png)
-
-- ![Punjab-National-Bank](https://www.precisionit.co.in/assets/storage/2023/06/Logo_15.png)
-
-- ![Sbi](https://www.precisionit.co.in/assets/storage/2023/06/Logo_17.png)
-
-- ![Sify](https://www.precisionit.co.in/assets/storage/2023/06/Logo_18.png)
-
-- and many more…
-
+* ![Vodafone-Idea](https://www.precisionit.co.in/assets/storage/2023/06/Logo_26.png)
+* ![Airtel](https://www.precisionit.co.in/assets/storage/2023/06/Logo_27.png)
+* ![Tvs](https://www.precisionit.co.in/assets/storage/2023/06/tvsf1-removebg-preview-1.png)
+* ![Cognizant](https://www.precisionit.co.in/assets/storage/2023/06/Logo_33.png)
+* ![Hewlett](https://www.precisionit.co.in/assets/storage/2023/06/Logo_6.png)
+* ![Jio](https://www.precisionit.co.in/assets/storage/2023/06/Logo_11.png)
+* ![IBM](https://www.precisionit.co.in/assets/storage/2023/06/Logo_8.png)
+* ![Hyundai](https://www.precisionit.co.in/assets/storage/2023/06/Logo_7.png)
+* ![ITC](https://www.precisionit.co.in/assets/storage/2023/06/Logo_10.png)
+* ![Ramco](https://www.precisionit.co.in/assets/storage/2023/06/Logo_16.png)
+* ![Techmahendra](https://www.precisionit.co.in/assets/storage/2023/06/Logo_22.png)
+* ![Tvs-Sundaram](https://www.precisionit.co.in/assets/storage/2023/06/TVS_i-removebg-preview-1.png)
+* ![Verifone](https://www.precisionit.co.in/assets/storage/2023/06/Logo_25.png)
+* ![Canara-Bank](https://www.precisionit.co.in/assets/storage/2023/06/Logo_21.png)
+* ![Bajaj](https://www.precisionit.co.in/assets/storage/2023/06/Logo_28.png)
+* ![Bajaj-Alliance](https://www.precisionit.co.in/assets/storage/2023/06/Logo_29.png)
+* ![Sutherland](https://www.precisionit.co.in/assets/storage/2023/06/Logo_20.png)
+* ![SIB](https://www.precisionit.co.in/assets/storage/2023/06/Logo_30.png)
+* ![Barath](https://www.precisionit.co.in/assets/storage/2023/06/Logo_31.png)
+* ![GRT](https://www.precisionit.co.in/assets/storage/2023/06/Logo_32.png)
+* ![Concentrix](https://www.precisionit.co.in/assets/storage/2023/06/Logo_34.png)
+* ![CRI](https://www.precisionit.co.in/assets/storage/2023/06/Logo_35.png)
+* ![Union-Bank](https://www.precisionit.co.in/assets/storage/2023/06/Logo_1.png)
+* ![Dun](https://www.precisionit.co.in/assets/storage/2023/06/Logo_2.png)
+* ![DXC](https://www.precisionit.co.in/assets/storage/2023/06/Logo_3.png)
+* ![Spic](https://www.precisionit.co.in/assets/storage/2023/06/Logo_19.png)
+* ![Elgi](https://www.precisionit.co.in/assets/storage/2023/06/Logo_4.png)
+* ![Essel](https://www.precisionit.co.in/assets/storage/2023/06/Logo_5.png)
+* ![Indiabulls](https://www.precisionit.co.in/assets/storage/2023/06/Logo_9.png)
+* ![Mahindra](https://www.precisionit.co.in/assets/storage/2023/06/Logo_12.png)
+* ![Niit](https://www.precisionit.co.in/assets/storage/2023/06/Logo_13.png)
+* ![Pricol](https://www.precisionit.co.in/assets/storage/2023/06/Logo_14.png)
+* ![Punjab-National-Bank](https://www.precisionit.co.in/assets/storage/2023/06/Logo_15.png)
+* ![Sbi](https://www.precisionit.co.in/assets/storage/2023/06/Logo_17.png)
+* ![Sify](https://www.precisionit.co.in/assets/storage/2023/06/Logo_18.png)
+* and many more…
 
 ## **Let’s Collaborate**
 
